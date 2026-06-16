@@ -1,0 +1,52 @@
+# Target/Build directory
+target/
+**/target/
+build/
+bin/
+
+# Compiled class files
+*.class
+
+# Log files and database
+*.log
+*.db
+*.h2.db
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# virtual machine crash logs
+hs_err_pid*
+replay_pid*
+
+# Eclipse IDE
+.metadata/
+.classpath
+.project
+.settings/
+.factorypath
+*.launch
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# VS Code
+.vscode/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Local application properties/secrets
+**/application-local.properties
+**/application-dev.properties
