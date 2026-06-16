@@ -1,118 +1,123 @@
-## spring-boot-weather-forecast-client-api
+# Spring Boot Weather Forecast Client API
 
-Purpose : Use openweathermap in spring boot API <br/>
+A RESTful intermediary microservice built with **Spring Boot 3.x** and **Java 17** that integrates with the external **OpenWeatherMap API**. It exposes simplified endpoints to retrieve filtered and aggregated weather forecast data (feels-like temperature and humidity) for the next 48 hours for any given city ID.
 
-### Local run steps <br/>
-1- Start Spring Boot REST API by running main method containing class WeatherForecastClientAPI.java in your IDE. <br/>
-<pre> 
-spring-boot-weather-forecast-client-api $ mvn clean install -U -X <br/>
-</pre>
+---
 
-swagger_ui can be accessed via http port 8082 from localhost : <br/>
-http://localhost:8082/weather-forecast/swagger-ui/index.html#/ <br/><br/>
-![https_swagger_ui](doc/http_localhost_8082_swagger_ui.PNG) <br/><br/>
+## 🚀 Key Features
 
+* **Data Aggregation:** Dynamically extracts the **maximum feels-like temperature** and **maximum humidity** forecast over the next 48 hours.
+* **Flexible Credentials Configuration:** Supports passing the OpenWeatherMap API token through:
+  1. Internal configuration properties.
+  2. URL path parameters.
+  3. Custom HTTP request headers (`ACCESS-TOKEN`).
+* **OpenAPI 3.0 Documentation:** Interactive Swagger UI documentation page generated automatically.
+* **Reactive Logging:** Custom WebClient filters log outgoing request URLs, methods, headers, and statuses for auditing.
 
-### Tech Stack
-<pre>
-Java 17
-H2 Database Engine
-spring boot
-spring boot starter data jpa
-spring boot starter web
-spring boot starter test
-springdoc openapi ui
-springfox swagger ui
-logback
-maven
-mockito-core
-mockito-junit-jupiter
-mockito-inline
-</pre>
+---
 
+## 🛠️ Tech Stack
 
-## API OPERATIONS
-### Operation 1 : Get Weather Forecast By City Id provided in http body
-NOT: In this scenario access token is in the application.properties file.
+* **Java Version:** 17
+* **Framework:** Spring Boot 3.1.5 (Starter Web, Starter Data JPA, WebFlux)
+* **Database:** H2 Database Engine (In-Memory)
+* **Connection Pool:** HikariCP
+* **API Documentation:** Springdoc OpenAPI Starter WebMVC UI (v2.0.2)
+* **Testing:** JUnit Jupiter (JUnit 5) & Mockito
 
-Method : HTTP.POST <br/>
-URL : http://localhost:8082/weather-forecast/forecast/by-city-id <br/>
-HTTP Request Body : <br/>
-<pre>
-{
-    "cityId": 524901
-}
-</pre>
+---
 
-Curl Request : <br/>
-<pre>
-curl --location 'http://localhost:8082/weather-forecast/forecast/by-city-id' \
---header 'Content-Type: application/json' \
---data '{
-    "cityId": 524901
-}'
-</pre><br/>
+## 🏁 Getting Started
 
-Response :
+### Prerequisites
+* **Java SDK 17** or higher installed.
+* **Apache Maven** installed and configured.
+* An active **OpenWeatherMap API Key** (AppID).
 
-HTTP response code 200 <br/>
-<pre>
-{
-    "maxFeelsLike": 283.48,
-    "maxHumidity": 96
-}
-</pre>
+### 1. Configuration (API Key)
+The application loads the API key from properties. To secure your credentials, you can inject it via the environment variable `OPENWEATHERMAP_API_KEY` (without modifying code).
 
-### Operation 2 : Get Weather Forecast By City Id and access token provided in query string
-NOT: In this scenario access token is provided in the query string directly.
+On Windows (PowerShell):
+```powershell
+$env:OPENWEATHERMAP_API_KEY="your_actual_openweathermap_api_key"
+```
 
-Method : HTTP.GET <br/>
-URL : http://localhost:8082/weather-forecast/forecast/get/524901/4d918421e250e65043de409947a79b28 <br/>
-Request Body : <br/>
-<pre>
-{}
-</pre>
-Curl Request : <br/>
-<pre>
-curl --location 'http://localhost:8082/weather-forecast/forecast/get/524901/4d918421e250e65043de409947a79b28'
-</pre>
-<br/>
+On Linux/macOS:
+```bash
+export OPENWEATHERMAP_API_KEY="your_actual_openweathermap_api_key"
+```
 
-Response :
+### 2. Build and Run the App
+From the root directory of the project, clean build the project and run the Spring Boot app:
 
-HTTP response code 200 <br/>
-<pre>
-{
-    "maxFeelsLike": 283.48,
-    "maxHumidity": 96
-}
-</pre>
-<br/>
+```bash
+mvn clean install -U
+cd spring-boot-weather-forecast-client-api
+mvn spring-boot:run
+```
 
-### Operation 3 : Get Weather Forecast By City Id and access token provided in http request header
-NOT: In this scenario access token is provided in the http Authorization request header
+Once started, the application runs on **port 8082** with the context path `/weather-forecast`.
 
-Method : HTTP.GET <br/>
-URL : http://localhost:8082/weather-forecast/forecast/get/524901 <br/>
-Request Body : <br/>
-<pre>
-{}
-</pre>
-Curl Request : <br/>
-<pre>
-curl --location 'http://localhost:8082/weather-forecast/forecast/get/524901' \
---header 'ACCESS-TOKEN: 4d918421e250e65043de409947a79b28'
-</pre>
-<br/>
+---
 
-Response :
+## 📖 API Documentation & Endpoints
 
-HTTP response code 200 <br/>
-<pre>
+### Swagger UI
+Interact with the API directly in your browser:
+🔗 **[http://localhost:8082/weather-forecast/swagger-ui/index.html](http://localhost:8082/weather-forecast/swagger-ui/index.html)**
+
+---
+
+### Endpoint Operations
+
+#### 1. POST Weather Forecast By City ID
+Queries weather using the pre-configured system API key.
+* **URL:** `POST /weather-forecast/forecast/by-city-id`
+* **Request Body:**
+  ```json
+  {
+      "cityId": 524901
+  }
+  ```
+* **Sample curl:**
+  ```bash
+  curl --location 'http://localhost:8082/weather-forecast/forecast/by-city-id' \
+  --header 'Content-Type: application/json' \
+  --data '{"cityId": 524901}'
+  ```
+
+#### 2. GET Weather Forecast By Path Parameters
+Queries weather by passing the API key directly in the URL path.
+* **URL:** `GET /weather-forecast/forecast/get/{cityId}/{appId}`
+* **Sample curl:**
+  ```bash
+  curl --location 'http://localhost:8082/weather-forecast/forecast/get/524901/your_api_key'
+  ```
+
+#### 3. GET Weather Forecast By Request Header
+Queries weather by passing the API key in the custom request header.
+* **URL:** `GET /weather-forecast/forecast/get/{cityId}`
+* **Headers:** `ACCESS-TOKEN: <your_api_key>`
+* **Sample curl:**
+  ```bash
+  curl --location 'http://localhost:8082/weather-forecast/forecast/get/524901' \
+  --header 'ACCESS-TOKEN: your_api_key'
+  ```
+
+### Sample Response Format (200 OK)
+```json
 {
     "maxFeelsLike": 283.48,
     "maxHumidity": 96
 }
-</pre>
-<br/>
+```
 
+---
+
+## 🧪 Testing & Verification
+
+Run the test suite containing controller and service unit tests using Mockito:
+
+```bash
+mvn test
+```
